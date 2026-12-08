@@ -340,6 +340,21 @@ footer.site nav a:hover { color: var(--ink); }
 .appcard .ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; font-size: 15px; text-decoration: none; }
 .appcard .linkish { color: var(--link); font-weight: 700; font-size: 15px; padding: 10px 4px; }
 .promises { margin-top: 44px; }
+.community { margin-top: 44px; }
+.community[hidden] { display: none; }
+.disc-main { display: flex; align-items: center; gap: 14px; padding: 16px; flex-wrap: wrap; }
+.disc-main > div { flex: 1 1 260px; min-width: 0; }
+.disc-main .t1 { font: 700 18px var(--f-display); letter-spacing: -.01em; }
+.disc .join { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 8px 18px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; font-size: 15px; text-decoration: none; flex: none; }
+.disc .join:hover { filter: brightness(1.06); }
+.disc-live { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface2); flex-wrap: wrap; }
+.disc-live .live { display: inline-flex; align-items: center; gap: 0; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.disc-live .live b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.disc-live .live i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--gain); margin-right: 8px; box-shadow: 0 0 0 3px var(--gain-bg); }
+.disc-live .faces { display: flex; }
+.disc-live .faces img { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--surface2); margin-left: -6px; background: var(--surface); }
+.disc-live .faces img:first-child { margin-left: 0; }
+.disc-live .faces .more { font: 500 12px var(--f-mono); color: var(--muted); align-self: center; margin-left: 8px; }
 
 @media (prefers-reduced-motion: no-preference) { .btn, .appcard .primary { transition: filter .15s; } }
 

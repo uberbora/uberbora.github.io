@@ -5,7 +5,7 @@ privacy policy. Plain HTML, served by GitHub Pages, no build step.
 
 ```
 index.html                 home: one colour band per app
-<app>/                     app page (UbiClipper's gets its newest release via the GitHub API)
+<app>/                     app page (UbiFixIt and UbiClipper get their newest release via the GitHub API)
 <app>/privacy/             privacy policy (both languages on one page, linked from Google Play)
 <app>/roadmap/             public roadmap (UbiChef, UbiClipper, UbiTracker)
 ubichef/r/                 UbiChef's recipe-share page

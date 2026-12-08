@@ -102,9 +102,9 @@ kbd { font: 500 13px var(--f-mono); background: var(--surface2); border-radius: 
 header.on-sun { background: none; color: var(--ink); }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 20px 22px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.umark { width: 40px; height: 40px; border-radius: 11px; background: #000; display: grid; place-items: center; flex: none; }
+.umark { width: 40px; height: 40px; border-radius: 11px; background: #E1C02C; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); display: grid; place-items: center; flex: none; }
 .umark svg { width: 26px; height: 26px; }
-@media (prefers-color-scheme: dark) { .umark { box-shadow: inset 0 0 0 1px #3A3A33; } }
+@media (prefers-color-scheme: dark) { .umark { box-shadow: none; } }
 .wordmark { font: 800 24px/1 var(--f-display); letter-spacing: -.03em; }
 .wordmark b { color: var(--accent); font-weight: 800; }
 .app-page .wordmark b { color: inherit; }

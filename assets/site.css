@@ -341,7 +341,7 @@ footer.site nav a:hover { color: var(--ink); }
 .appcard .linkish { color: var(--link); font-weight: 700; font-size: 15px; padding: 10px 4px; }
 .promises { margin-top: 44px; }
 .community { margin-top: 44px; }
-.community[hidden] { display: none; }
+.disc-live[hidden] { display: none; }
 .disc-main { display: flex; align-items: center; gap: 14px; padding: 16px; flex-wrap: wrap; }
 .disc-main > div { flex: 1 1 260px; min-width: 0; }
 .disc-main .t1 { font: 700 18px var(--f-display); letter-spacing: -.01em; }

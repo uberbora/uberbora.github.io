@@ -37,8 +37,8 @@
     fetch("https://discord.com/api/guilds/" + box.getAttribute("data-discord") + "/widget.json")
       .then(function (r) { if (!r.ok) throw r; return r.json(); })
       .then(function (d) {
-        if (!d || !d.instant_invite) return;
-        box.querySelectorAll("[data-dc-invite]").forEach(function (a) { a.href = d.instant_invite; });
+        if (!d) return;
+        if (d.instant_invite) box.querySelectorAll("[data-dc-invite]").forEach(function (a) { a.href = d.instant_invite; });
         box.querySelectorAll("[data-dc-name]").forEach(function (n) { if (d.name) n.textContent = d.name; });
         var c = box.querySelector("[data-dc-count]");
         if (c) c.textContent = String(d.presence_count || 0);
@@ -54,7 +54,8 @@
           var rest = (d.presence_count || 0) - Math.min(6, m.length);
           if (rest > 0 && m.length) { var s = document.createElement("span"); s.className = "more"; s.textContent = "+" + rest; f.appendChild(s); }
         }
-        box.hidden = false;
+        var live = box.querySelector("[data-dc-live]");
+        if (live) live.hidden = false;
       })
       .catch(function () {});
   }

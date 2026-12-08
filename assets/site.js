@@ -38,7 +38,6 @@
       .then(function (r) { if (!r.ok) throw r; return r.json(); })
       .then(function (d) {
         if (!d) return;
-        if (d.instant_invite) box.querySelectorAll("[data-dc-invite]").forEach(function (a) { a.href = d.instant_invite; });
         box.querySelectorAll("[data-dc-name]").forEach(function (n) { if (d.name) n.textContent = d.name; });
         var c = box.querySelector("[data-dc-count]");
         if (c) c.textContent = String(d.presence_count || 0);

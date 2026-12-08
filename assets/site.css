@@ -34,6 +34,11 @@
   --accent:#6B3FD6; --accent-ink:#FFFFFF; --accent-soft:#ECE6FB; --link:#6B3FD6;
   --gain:#12804f; --gain-bg:#ddf2e7; --warn:#9a5b00; --warn-bg:#fbebd2; --loss:#c23a32; --loss-bg:#fbe3e1;
 }
+.fixit, .app-ubifixit {
+  --bg:#F5F1EC; --surface:#FFFFFF; --surface2:#EAE3DA; --line:#DDD5CA; --ink:#1F1710; --muted:#655B4F;
+  --accent:#AD4307; --accent-ink:#FFFFFF; --accent-soft:#FCE8D8; --link:#AD4307;
+  --gain:#1C7442; --gain-bg:#DDF1E4; --warn:#736000; --warn-bg:#F7EFC8; --loss:#B0243F; --loss-bg:#FBE1E5;
+}
 @media (prefers-color-scheme: dark) {
   :root, .home, .app-ubiassistant {
     --bg:#10100E; --surface:#1A1A17; --surface2:#24241F; --line:#2E2E28; --ink:#EDEDE6; --muted:#A3A39A;
@@ -60,6 +65,11 @@
     --bg:#100E18; --surface:#1A1726; --surface2:#221E33; --line:#2C2740; --ink:#ECE9F7; --muted:#A39DB8;
     --accent:#A98BFF; --accent-ink:#0F0B1E; --accent-soft:#2A2245; --link:#A98BFF;
     --gain:#4cc48a; --gain-bg:#14301f; --warn:#f2b35b; --warn-bg:#3a2a12; --loss:#ff7c72; --loss-bg:#3a1b19;
+  }
+  .fixit, .app-ubifixit {
+    --bg:#13100D; --surface:#1C1814; --surface2:#29231D; --line:#382F27; --ink:#F2ECE4; --muted:#AFA496;
+    --accent:#FF9447; --accent-ink:#1F0F02; --accent-soft:#3A2412; --link:#FF9447;
+    --gain:#5CC98A; --gain-bg:#12301F; --warn:#E6C84F; --warn-bg:#332B0E; --loss:#FF7A90; --loss-bg:#3B1820;
   }
 }
 
@@ -332,3 +342,52 @@ footer.site nav a:hover { color: var(--ink); }
 .promises { margin-top: 44px; }
 
 @media (prefers-reduced-motion: no-preference) { .btn, .appcard .primary { transition: filter .15s; } }
+
+/* ---------------------------------------------------------------- UbiFixIt: a drawn window of the app (Ubi panels) */
+.fxwin { background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; font-size: 13px; line-height: 1.35; box-shadow: 0 18px 40px rgba(0,0,0,.22); text-align: left; }
+.fxwin .tb { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.fxwin .tb .wm { font: 800 13px var(--f-display); letter-spacing: -.02em; }
+.fxwin .tb .wm b, .fxwin .side .wm b { color: var(--accent); }
+.fxwin .tb .ctl { display: flex; gap: 14px; color: var(--muted); }
+.fxwin .tb .ctl svg { width: 11px; height: 11px; }
+.fxwin .body { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-height: 0; }
+.fxwin .side { background: var(--surface); border-right: 1px solid var(--line); padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
+.fxwin .side .wm { font: 800 17px/1 var(--f-display); letter-spacing: -.03em; padding: 2px 8px 10px; }
+.fxwin .side span.it { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 8px; border-radius: 9px; font-weight: 600; color: var(--muted); font-size: 12px; }
+.fxwin .side span.it svg { width: 14px; height: 14px; flex: none; }
+.fxwin .side span.it.on { background: var(--accent-soft); color: var(--accent); }
+.fxwin .side .ver { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 8px; font-size: 11px; }
+.fxwin .side .ver b { display: block; font-size: 12px; }
+.fxwin .main { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.fxwin .ey { font: 400 9.5px/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fxwin .h { font: 800 19px/1.1 var(--f-display); letter-spacing: -.03em; margin-top: 2px; }
+.fxwin .heroc { background: var(--accent); color: var(--accent-ink); border-radius: 14px; padding: 14px; }
+.fxwin .heroc .ey { color: var(--accent-ink); }
+.fxwin .heroc .t { font: 800 17px/1.1 var(--f-display); letter-spacing: -.02em; margin: 4px 0 4px; }
+.fxwin .heroc .s { font-size: 11.5px; }
+.fxwin .heroc .b { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.fxwin .bt { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--line); background: var(--surface); color: var(--ink); white-space: nowrap; }
+.fxwin .heroc .bt { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); }
+.fxwin .heroc .bt.o { background: none; color: var(--accent-ink); }
+.fxwin .bt.p { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.fxwin .sh { font: 600 13px var(--f-display); letter-spacing: -.01em; }
+.fxwin .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.fxwin .cd { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.fxwin .cd .n { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; }
+.fxwin .cd .n svg { width: 14px; height: 14px; color: var(--accent); flex: none; }
+.fxwin .cd .m { color: var(--muted); font-size: 11px; }
+.fxwin .note { font-size: 10.5px; color: var(--muted); }
+@media (max-width: 640px) { .fxwin .body { grid-template-columns: 1fr; } .fxwin .side { display: none; } .fxwin .cards { grid-template-columns: 1fr; } .fxwin .bt { white-space: normal; } }
+
+/* the featured card on the home page */
+.featured-app { margin-bottom: 16px; }
+.featured-app .feat-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: 20px; align-items: center; }
+.featured-app .feat-grid > div:first-child { display: flex; flex-direction: column; gap: 14px; }
+.featured-app .wordmark { font-size: 30px; }
+.featured-app .lead { font-size: 17px; }
+.featured-app .badge { display: inline-block; align-self: flex-start; border-radius: 999px; padding: 3px 10px; font: 600 12px/1.4 var(--f-body); background: var(--accent-soft); color: var(--link); }
+.featured-app .points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 14px; }
+.featured-app .points li { display: flex; gap: 8px; align-items: baseline; }
+.featured-app .points li::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); flex: none; transform: translateY(-2px); }
+@media (max-width: 880px) { .featured-app .feat-grid { grid-template-columns: 1fr; } }
+.hero-app .fxwin { margin-top: 28px; }
